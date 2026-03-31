@@ -21,6 +21,7 @@ import (
 	fragmentStore "masterdnsvpn-go/internal/fragmentstore"
 	"masterdnsvpn-go/internal/logger"
 	"masterdnsvpn-go/internal/security"
+	"masterdnsvpn-go/internal/netutil"
 )
 
 const (
@@ -139,7 +140,7 @@ func New(cfg config.ServerConfig, log *logger.Logger, codec *security.Codec) *Se
 			},
 		},
 		dialStreamUpstreamFn: func(network string, address string, timeout time.Duration) (net.Conn, error) {
-			return net.DialTimeout(network, address, timeout)
+			return netutil.DialContextWithTFO(context.Background(), network, address, net.Dialer{Timeout: timeout})
 		},
 		uploadCompressionMask:    buildCompressionMask(cfg.SupportedUploadCompressionTypes),
 		downloadCompressionMask:  buildCompressionMask(cfg.SupportedDownloadCompressionTypes),

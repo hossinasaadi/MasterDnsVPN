@@ -15,6 +15,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"masterdnsvpn-go/internal/netutil"
 )
 
 type TCPListener struct {
@@ -39,9 +41,10 @@ func (l *TCPListener) Start(ctx context.Context, ip string, port int) error {
 		return fmt.Errorf("invalid listener address")
 	}
 
+	lc := netutil.NewTFOListenConfig()
 	listeners := make([]net.Listener, 0, len(addrs))
 	for i, addr := range addrs {
-		listener, err := net.Listen("tcp", addr)
+		listener, err := lc.Listen(ctx, "tcp", addr)
 		if err != nil {
 			if i == 0 {
 				for _, opened := range listeners {

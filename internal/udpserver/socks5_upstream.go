@@ -19,6 +19,7 @@ import (
 
 	Enums "masterdnsvpn-go/internal/enums"
 	"masterdnsvpn-go/internal/logger"
+	"masterdnsvpn-go/internal/netutil"
 )
 
 type upstreamSOCKS5Error struct {
@@ -141,7 +142,7 @@ func (s *Server) dialTCPTargetContext(ctx context.Context, address string) (net.
 	startedAt := logger.NowUnixNano()
 
 	if dialFn == nil {
-		dialer := net.Dialer{Timeout: timeout}
+		dialer := netutil.NewTFODialer(net.Dialer{Timeout: timeout})
 		conn, err := dialer.DialContext(ctx, "tcp", address)
 		return conn, err
 	}
