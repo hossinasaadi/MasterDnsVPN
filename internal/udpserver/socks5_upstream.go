@@ -142,7 +142,7 @@ func (s *Server) dialTCPTargetContext(ctx context.Context, address string) (net.
 	startedAt := logger.NowUnixNano()
 
 	if dialFn == nil {
-		dialer := netutil.NewTFODialer(net.Dialer{Timeout: timeout})
+		dialer := netutil.NewDialerWithSockopt(net.Dialer{Timeout: timeout})
 		conn, err := dialer.DialContext(ctx, "tcp", address)
 		return conn, err
 	}

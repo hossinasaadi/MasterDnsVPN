@@ -140,7 +140,7 @@ func New(cfg config.ServerConfig, log *logger.Logger, codec *security.Codec) *Se
 			},
 		},
 		dialStreamUpstreamFn: func(network string, address string, timeout time.Duration) (net.Conn, error) {
-			return netutil.DialContextWithTFO(context.Background(), network, address, net.Dialer{Timeout: timeout})
+			return netutil.DialContextWithSockopt(context.Background(), network, address, net.Dialer{Timeout: timeout})
 		},
 		uploadCompressionMask:    buildCompressionMask(cfg.SupportedUploadCompressionTypes),
 		downloadCompressionMask:  buildCompressionMask(cfg.SupportedDownloadCompressionTypes),

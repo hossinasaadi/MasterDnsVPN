@@ -41,7 +41,7 @@ func (l *TCPListener) Start(ctx context.Context, ip string, port int) error {
 		return fmt.Errorf("invalid listener address")
 	}
 
-	lc := netutil.NewTFOListenConfig()
+	lc := netutil.NewListenConfigWithSockopt()
 	listeners := make([]net.Listener, 0, len(addrs))
 	for i, addr := range addrs {
 		listener, err := lc.Listen(ctx, "tcp", addr)
