@@ -13,7 +13,7 @@ import (
 	"syscall"
 )
 
-// NewDialerWithSockopt returns a net.Dialer with TCP Fast Open and Keepalive enabled.
+// NewDialerWithSockopt returns a net.Dialer with TCP Fast Open enabled.
 func NewDialerWithSockopt(timeout net.Dialer) net.Dialer {
 	dialer := timeout
 	dialer.Control = func(network, address string, c syscall.RawConn) error {
@@ -22,7 +22,7 @@ func NewDialerWithSockopt(timeout net.Dialer) net.Dialer {
 	return dialer
 }
 
-// NewListenConfigWithSockopt returns a net.ListenConfig with TCP Fast Open and Keepalive enabled.
+// NewListenConfigWithSockopt returns a net.ListenConfig with TCP Fast Open enabled.
 func NewListenConfigWithSockopt() net.ListenConfig {
 	return net.ListenConfig{
 		Control: func(network, address string, c syscall.RawConn) error {
@@ -31,13 +31,13 @@ func NewListenConfigWithSockopt() net.ListenConfig {
 	}
 }
 
-// DialContextWithSockopt is a helper for DialContext with TFO and Keepalive.
+// DialContextWithSockopt is a helper for DialContext with TFO.
 func DialContextWithSockopt(ctx context.Context, network, address string, timeout net.Dialer) (net.Conn, error) {
 	dialer := NewDialerWithSockopt(timeout)
 	return dialer.DialContext(ctx, network, address)
 }
 
-// ListenWithSockopt is a helper for Listen with TFO and Keepalive.
+// ListenWithSockopt is a helper for Listen with TFO.
 func ListenWithSockopt(ctx context.Context, network, address string) (net.Listener, error) {
 	lc := NewListenConfigWithSockopt()
 	return lc.Listen(ctx, network, address)
